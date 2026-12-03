@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestor de tareas universitarias accesible.">
+    <title>Gestor de tareas universitarias</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <! INICIO DE SESIÓN >
+    <section id="loginView" class="login-container">
+        <div class="login-card">
+            <div class="login-icon" aria-hidden="true"></div>
+
+            <h1>Gestor de tareas universitarias</h1>
+            <p>Organiza tus actividades académicas</p>
+
+            <form id="loginForm" novalidate>
+                <div class="mb-3 text-start">
+                    <label for="loginEmail" class="form-label">Correo electrónico</label>
+                    <input type="email" id="loginEmail" class="form-control"
+                        placeholder="estudiante@universidad.edu" required
+                        autocomplete="username">
+                    <div class="invalid-feedback">Ingresa un correo válido.</div>
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label for="loginPassword" class="form-label">Contraseña de demostración</label>
+                    <input type="password" id="loginPassword" class="form-control"
+                        placeholder="Mínimo 6 caracteres" required minlength="6"
+                        autocomplete="current-password">
+                    <div class="invalid-feedback">Ingresa al menos 6 caracteres.</div>
+                </div>
+
+                <p id="loginMessage" role="status" aria-live="polite"></p>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p class="login-note">
+                Prototipo académico. Utiliza datos de prueba, no contraseñas personales.
+            </p>
+        </div>
+    </section>
+
+
+    <! APLICACIÓN: PERMANECE OCULTA HASTA INICIAR SESIÓN >
+    <div id="appView" hidden>
+
+        <header class="app-header">
+            <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <span class="brand"> Gestor de tareas universitarias</span>
+
+                <div class="d-flex gap-2 flex-wrap">
+        
+                    <button id="logoutButton" class="btn btn-light" type="button">
+                        Cerrar sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <div class="container-fluid nav-links">
+                <button type="button" class="nav-link active"
+                    data-view="dashboardView" aria-current="page">
+                    Inicio
+                </button>
+
+                <button type="button" class="nav-link" data-view="tasksView">
+                    Mis tareas
+                </button>
+
+                <button type="button" class="nav-link" data-view="newTaskView">
+                    Nueva tarea
+                </button>
+
+                <button type="button" class="nav-link" data-view="subjectsView">
+                    Mis materias
+                </button>
+            </div>
+        </nav>
+
+        <main class="container py-4">
+
+            <! DASHBOARD >
+            <section id="dashboardView" class="app-section">
+                <div class="page-heading">
+                    <div>
+                        <h1 tabindex="-1">Panel principal</h1>
+                        <p>Consulta el estado de tus actividades académicas.</p>
+                    </div>
+
+                    <button class="btn btn-primary" type="button"
+                        data-view="newTaskView">
+                        + Nueva tarea
+                    </button>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                        <article class="summary-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Tareas pendientes</h2>
+                            <p id="pendingCount" class="summary-number">0</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="summary-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Tareas completadas</h2>
+                            <p id="completedCount" class="summary-number">0</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="summary-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Total de tareas</h2>
+                            <p id="totalCount" class="summary-number">0</p>
+                        </article>
+                    </div>
+                </div>
+
+                <section class="content-card">
+                    <h2>Actividad reciente</h2>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <caption>Resumen de tareas universitarias</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tarea</th>
+                                    <th scope="col">Materia</th>
+                                    <th scope="col">Fecha</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardTasks"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+
+            <!MIS TAREAS >
+            <section id="tasksView" class="app-section" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1 tabindex="-1">Mis tareas</h1>
+                        <p>Consulta y administra tus actividades.</p>
+                    </div>
+
+                    <button class="btn btn-primary" type="button"
+                        data-view="newTaskView">
+                        + Agregar tarea
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <caption>Listado de tareas registradas</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tarea</th>
+                                    <th scope="col">Materia</th>
+                                    <th scope="col">Fecha de entrega</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allTasks"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <! NUEVA TAREA >
+            <section id="newTaskView" class="app-section" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1 tabindex="-1">Registrar nueva tarea</h1>
+                        <p>Completa los datos de tu actividad académica.</p>
+                    </div>
+                </div>
+
+                <div class="content-card form-card">
+                    <form id="taskForm" novalidate>
+                        <div class="mb-3">
+                            <label for="taskName" class="form-label">Nombre de la tarea</label>
+                            <input type="text" id="taskName" class="form-control"
+                                placeholder="Ej. Investigación académica"
+                                required minlength="3">
+                            <div class="invalid-feedback">
+                                Escribe al menos 3 caracteres.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="taskSubject" class="form-label">Materia</label>
+                            <select id="taskSubject" class="form-select" required>
+                                <option value="">Selecciona una materia</option>
+                                <option>Administración de Bases de Datos</option>
+                                <option>Desarrollo de Sistemas Informáticos</option>
+                                <option>Interacción Humano-Computador</option>
+                                <option>Sistemas Digitales</option>
+                                <option>Tecnologías de Conmutación y Enrutamiento</option>
+                            </select>
+                            <div class="invalid-feedback">Selecciona una materia.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="taskDate" class="form-label">Fecha de entrega</label>
+                            <input type="date" id="taskDate" class="form-control" required>
+                            <div class="invalid-feedback">Selecciona una fecha válida.</div>
+                        </div>
+
+                        <p id="taskMessage" role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar tarea
+                        </button>
+
+                        <button type="reset" class="btn btn-outline-secondary">
+                            Limpiar
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+
+            <!MIS MATERIAS >
+            <section id="subjectsView" class="app-section" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1 tabindex="-1">Mis materias</h1>
+                        <p>Consulta las asignaturas del semestre.</p>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="subject-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Administración de Bases de Datos</h2>
+                            <p>Gestión y administración de información.</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="subject-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Desarrollo de Sistemas Informáticos</h2>
+                            <p>Diseño y construcción de aplicaciones.</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="subject-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Interacción Humano-Computador</h2>
+                            <p>Diseño de interfaces accesibles y usables.</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="subject-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Sistemas Digitales</h2>
+                            <p>Fundamentos de sistemas electrónicos digitales.</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="subject-card">
+                            <span aria-hidden="true"></span>
+                            <h2>Tecnologías de Conmutación y Enrutamiento</h2>
+                            <p>Comunicación y conexión entre redes.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>Gestor de tareas universitarias | Prototipo académico</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
